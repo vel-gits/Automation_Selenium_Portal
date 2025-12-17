@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head><title>Automation Portal</title></head>
+<body>
+<h2>Automation Execution</h2>
+<button onclick="runTest('google')">Run Google Test</button>
+<pre id="output"></pre>
+
+<script>
+function runTest(tag) {
+  document.getElementById("output").innerText = "Running...";
+  fetch("/runTest?tag=" + tag)
+    .then(res => res.text())
+    .then(data => document.getElementById("output").innerText = data);
+}
+</script>
+</body>
+</html>
